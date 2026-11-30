@@ -169,6 +169,7 @@ Falle: nur Rot und Grün – aber `Anzahl: 3`. Der Code läuft von oben nach unt
 
    ```text
    Zahlen: 1 2 3 4 5 6 7 8 9 10
+   Vielfache von 3: 3 6 9 12 15 18 21 24 27 30
    7 ist ungerade
    8 ist gerade
    Countdown: 3 2 1 Start!
@@ -184,6 +185,7 @@ Falle: nur Rot und Grün – aber `Anzahl: 3`. Der Code läuft von oben nach unt
    | Ausgabe | Baustein |
    | --- | --- |
    | `Zahlen: 1 2 … 10` | eine **for-Schleife** |
+   | `Vielfache von 3: 3 6 … 30` | eine **Schleife** – wie, überlegst du selbst (dazu gibt es keinen Tipp). Die Zahlen dürfen nicht fest im Text stehen. |
    | `7 ist ungerade` / `8 ist gerade` | **if / else**, am besten in einer Methode `string GeradeOderUngerade(int zahl)` |
    | `Countdown: 3 2 1 Start!` | eine **while-Schleife** |
    | `Summe 1 bis 10: 55` | eine **Methode** `int Summe(int von, int bis)`, die mit einer Schleife zusammenzählt |
@@ -262,7 +264,7 @@ Falle: nur Rot und Grün – aber `Anzahl: 3`. Der Code läuft von oben nach unt
    </div>
    ```
 
-3. Baue die Seite aus – mit dem, was du in Aufgabe 2 gelernt hast:
+3. Baue die Seite aus – mit dem, was du in Aufgabe 2 gelernt hast (der Check sucht `@foreach`, `@onclick` und `@if`):
    - eine `List<string>` mit deinen Lieblingsdingen im `@code`-Block, angezeigt mit `@foreach` als Liste (`<ul>` / `<li>`),
    - einen Knopf `<button class="btn btn-primary" @onclick="...">`, der mehr Infos über dich ein- und ausblendet
      (`@if` und eine `bool`-Variable).
@@ -301,9 +303,11 @@ Danach committen und pushen.
 - [ ] **Docker:** `Tag1/docker.txt` enthält `Hello from Docker!`.
 - [ ] **README:** Unter `## Tag 2` stehen **mindestens 3 Sätze oder Stichpunkte**.
 - [ ] **`Tag2/Basics`** kompiliert und gibt die Zeilen aus Aufgabe 2 aus – mit for, if/else, while, Methode `Summe` und Liste/foreach.
+      Die Vielfachen von 3 kommen aus einer Schleife.
 - [ ] **`Tag2/MeinBlazor`** kompiliert.
 - [ ] Es gibt eine **eigene Seite** (z. B. `/ueber-mich`) mit **deinem Namen**.
 - [ ] Die Seite ist im **NavMenu** verlinkt.
+- [ ] Die Seite hat eine **Liste** (`@foreach`) und einen **Knopf** (`@onclick`), der etwas ein- und ausblendet (`@if`).
 - [ ] Auf GitHub ist im Reiter **Actions** der neueste Lauf **✅ grün** (Tag 1 und Tag 2).
 - [ ] **Erklär-Check** (im Unterricht): Du kannst jede Zeile in `Tag2/Basics` erklären.
 

@@ -59,7 +59,9 @@ if (-not $basics) { $basics = $konsole | Select-Object -First 1 }
 
 $grundlagen = @(
     @{ K = 'Basics: for-Schleife';        Code = '\bfor\s*\(';                          Aus = 'Zahlen:\s*1\s+2\s+3\s+4\s+5\s+6\s+7\s+8\s+9\s+10\b'; Soll = 'Zahlen: 1 2 3 4 5 6 7 8 9 10'; CodeHinweis = 'eine for-Schleife' }
-    @{ K = 'Basics: if / else';           Code = '(?s)\bif\s*\(.*\belse\b';             Aus = '(?s)\b7 ist ungerade\b.*\b8 ist gerade\b';              Soll = '7 ist ungerade / 8 ist gerade'; CodeHinweis = 'if und else' }
+    # Eigene Logik ohne Vorlage: Die Zahlen muessen aus einer Schleife kommen, nicht als fester Text im Code stehen.
+    @{ K = 'Basics: Vielfache von 3';     Code = '(?s)\A(?!.*\b3\D{1,6}6\D{1,6}9\D{1,6}12\b)'; Aus = 'Vielfache von 3:\s*3\s+6\s+9\s+12\s+15\s+18\s+21\s+24\s+27\s+30\b(?![ \t]+\d)'; Soll = 'Vielfache von 3: 3 6 9 12 15 18 21 24 27 30'; CodeHinweis = 'eine Schleife (die Zahlen duerfen nicht fest im Text stehen)' }
+    @{ K = 'Basics: if / else';          Code = '(?s)\bif\s*\(.*\belse\b';             Aus = '(?s)\b7 ist ungerade\b.*\b8 ist gerade\b';              Soll = '7 ist ungerade / 8 ist gerade'; CodeHinweis = 'if und else' }
     @{ K = 'Basics: while-Schleife';      Code = '\bwhile\s*\(';                        Aus = 'Countdown:\s*3\s+2\s+1\s+Start';                        Soll = 'Countdown: 3 2 1 Start!'; CodeHinweis = 'eine while-Schleife' }
     @{ K = 'Basics: Methode Summe';       Code = '\bint\s+Summe\s*\(';                  Aus = 'Summe 1 bis 10:\s*55\b';                                Soll = 'Summe 1 bis 10: 55'; CodeHinweis = 'eine Methode "int Summe(int von, int bis)"' }
     @{ K = 'Basics: Liste und foreach';   Code = '(?s)List<string>.*\bforeach\s*\(';    Aus = 'Anzahl Lieblingsdinge:\s*([3-9]|\d\d+)\b';              Soll = 'Anzahl Lieblingsdinge: 3 (oder mehr)'; CodeHinweis = 'eine List<string> und foreach' }
@@ -104,6 +106,7 @@ if (-not $blazor) {
         'Kein Blazor-Projekt in Tag2 gefunden. Erstelle es mit "dotnet new blazor -o Tag2/MeinBlazor" (Uebung Tag 2, Aufgabe 3).'))
     $results.Add((New-CheckResult 'Blazor: eigene Seite mit deinem Namen' $false 'Zuerst muss das Blazor-Projekt existieren.'))
     $results.Add((New-CheckResult 'Blazor: eigene Seite im NavMenu' $false 'Zuerst muss das Blazor-Projekt existieren.'))
+    $results.Add((New-CheckResult 'Blazor: Seite mit Liste und Knopf' $false 'Zuerst muss das Blazor-Projekt existieren.'))
 }
 else {
     $rel = Get-RelPfad $blazor
@@ -156,6 +159,18 @@ else {
                elseif ($seiten.Count -eq 0) { 'Zuerst eine eigene Seite erstellen.' }
                else { "Fuege in Components/Layout/NavMenu.razor einen NavLink mit href=""$($seiten[0].Route.TrimStart('/'))"" ein (Uebung Tag 2, Aufgabe 4)." }
     $results.Add((New-CheckResult 'Blazor: eigene Seite im NavMenu' $verlinkt $hinweis))
+
+    # Ausbau der eigenen Seite (Aufgabe 4.3): Liste mit @foreach, Knopf mit @onclick, Ein-/Ausblenden mit @if
+    $bausteine = [ordered]@{ '@foreach (Liste)' = '@foreach\s*\('; '@onclick (Knopf)' = '@onclick\s*='; '@if (ein-/ausblenden)' = '@if\s*\(' }
+    $fehlt = $null
+    $ausgebaut = $false
+    foreach ($s in @($seiten | Sort-Object { if ($name -and $_.Text.IndexOf($name, [StringComparison]::OrdinalIgnoreCase) -ge 0) { 0 } else { 1 } })) {
+        $f = @($bausteine.Keys | Where-Object { $s.Text -notmatch $bausteine[$_] })
+        if ($f.Count -eq 0) { $ausgebaut = $true; break }
+        if ($null -eq $fehlt) { $fehlt = "Auf deiner Seite ($($s.Route)) fehlt noch: $($f -join ', '). Siehe Uebung Tag 2, Aufgabe 4, Schritt 3 (Vorbild: Counter.razor)." }
+    }
+    $hinweis = if ($seiten.Count -eq 0) { 'Zuerst eine eigene Seite erstellen.' } else { $fehlt }
+    $results.Add((New-CheckResult 'Blazor: Seite mit Liste und Knopf' $ausgebaut $hinweis))
 }
 
 $results
