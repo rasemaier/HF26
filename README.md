@@ -18,7 +18,7 @@ Du brauchst **keine Vorkenntnisse**. Wir starten bei null und gehen alles gemein
 | Tag        | Datum                | Form                     | Material                                   |
 | ---------- | -------------------- | ------------------------ | ------------------------------------------ |
 | Tag 1      | Samstag, 28.11.2026  | vor Ort                  | [tag1_20261128](tag1_20261128/)            |
-| Tag 2      | Dienstag, 01.12.2026 | vor Ort                  | erscheint am Kurstag                       |
+| Tag 2      | Dienstag, 01.12.2026 | vor Ort                  | [tag2_20261201](tag2_20261201/)            |
 | Tag 3      | Samstag, 12.12.2026  | **Blended / remote** (Abgabe 14.12.) | erscheint am Kurstag           |
 | Tag 4      | Dienstag, 15.12.2026 | vor Ort                  | erscheint am Kurstag                       |
 | Tag 5      | Samstag, 19.12.2026  | vor Ort                  | erscheint am Kurstag                       |
