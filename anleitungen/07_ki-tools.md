@@ -5,6 +5,8 @@
 ## Die Regeln im Kurs
 
 - **KI ist erlaubt** – im Unterricht, bei den Übungen und auch in der Prüfung.
+- **Ausnahme: das Video von Tag 3 (Blended Learning).** Zur Vorbereitung darfst du KI nutzen,
+  im Video selbst aber nicht – kein KI-Chat und keine KI-Vervollständigung im Editor.
 - **KI ist freiwillig.** Du kannst den ganzen Kurs auch ohne KI bestehen.
 - **Jede und jeder organisiert das eigene Tool selbst.** Die Schule stellt kein KI-Tool zur Verfügung und
   übernimmt keine Kosten. Es gibt kein "offizielles" Kurs-Tool – nimm das, womit du gut zurechtkommst.
