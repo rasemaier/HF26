@@ -19,7 +19,7 @@ Du brauchst **keine Vorkenntnisse**. Wir starten bei null und gehen alles gemein
 | ---------- | -------------------- | ------------------------ | ------------------------------------------ |
 | Tag 1      | Samstag, 28.11.2026  | vor Ort                  | [tag1_20261128](tag1_20261128/)            |
 | Tag 2      | Dienstag, 01.12.2026 | vor Ort                  | [tag2_20261201](tag2_20261201/)            |
-| Tag 3      | Samstag, 12.12.2026  | **Blended / remote** (Abgabe 14.12.) | erscheint am Kurstag           |
+| Tag 3      | Samstag, 12.12.2026  | **Blended / remote** (Abgabe 14.12.) | [tag3_20261212](tag3_20261212/)            |
 | Tag 4      | Dienstag, 15.12.2026 | vor Ort                  | erscheint am Kurstag                       |
 | Tag 5      | Samstag, 19.12.2026  | vor Ort                  | erscheint am Kurstag                       |
 | **Prüfung**| Samstag, 09.01.2027  | vor Ort                  | siehe [Prüfungsregeln](#prüfungsregeln)    |
@@ -112,7 +112,8 @@ So zählen die Tages-Checks (Tag 1, 2, 4, 5):
 Es zählt der Zeitpunkt, an dem dein Check auf GitHub **zum ersten Mal grün** war, also wann du gepusht hast.
 Wenn danach etwas wieder rot wird, verlierst du die Punkte nicht.
 
-Die Aufgabe für Tag 3 (Video) erscheint am Kurstag in diesem Repository.
+Die Aufgabe für Tag 3 (Video) steht in [Blended_Tag3.md](tag3_20261212/Blended_Tag3.md). Abgabe: YouTube-Link in
+`Tag3/video.txt` in deinem Kurs-Repo, der Job **tag3** muss grün sein.
 
 ## Prüfungsregeln
 
