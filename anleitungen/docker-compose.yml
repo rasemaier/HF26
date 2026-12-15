@@ -6,8 +6,7 @@
 # Status:   docker compose ps
 # Stoppen:  docker compose stop
 #
-# WICHTIG: Ersetze unten KURS_PASSWORT_HIER durch das Kurs-Passwort, BEVOR du die
-# Datenbank zum ersten Mal startest. Das Passwort wird nur beim allerersten Start gesetzt.
+# Kurs-Passwort: hf26kurs (nicht aendern). Das Passwort wird nur beim allerersten Start gesetzt.
 
 services:
   postgres:
@@ -16,7 +15,7 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_USER: hf26
-      POSTGRES_PASSWORD: KURS_PASSWORT_HIER
+      POSTGRES_PASSWORD: hf26kurs
       POSTGRES_DB: hf26
     ports:
       - "5432:5432"

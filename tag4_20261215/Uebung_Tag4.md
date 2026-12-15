@@ -35,7 +35,7 @@ Die genaue Liste steht unten unter [Checkliste: fertig wenn …](#checkliste-fer
    ```
 
    In der Spalte **STATUS** muss `Up … (healthy)` stehen. Gibt es den Ordner `HF26-postgres` noch nicht,
-   machst du jetzt [Anleitung 06](../anleitungen/06_docker-postgresql.md), **Teil B** – das Kurs-Passwort steht auf dem Beamer.
+   machst du jetzt [Anleitung 06](../anleitungen/06_docker-postgresql.md), **Teil B** – das Kurs-Passwort ist `hf26kurs`.
 4. Verbinde VS Code mit der Datenbank (Erweiterung **PostgreSQL** von Microsoft, Elefant-Symbol links).
    Wie das geht, steht in [Anleitung 06](../anleitungen/06_docker-postgresql.md), **Teil C**. Test:
    **HF26 → Databases** aufklappen, Rechtsklick auf `hf26` → **New Query** → `SELECT version();` ausführen.

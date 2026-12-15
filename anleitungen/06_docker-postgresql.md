@@ -146,25 +146,19 @@ cd ~/GitHub/HF26-postgres
 curl -o docker-compose.yml https://raw.githubusercontent.com/rasemaier/HF26/main/anleitungen/docker-compose.yml
 ```
 
-### Schritt 2: Kurs-Passwort eintragen
+### Schritt 2: Kurs-Passwort
 
-1. Öffne die Datei in VS Code:
+Das **Kurs-Passwort** für die Datenbank ist **`hf26kurs`**. Es steht schon in der Datei – du musst nichts ändern:
 
-   ```powershell
-   code docker-compose.yml
-   ```
+```yaml
+POSTGRES_PASSWORD: hf26kurs
+```
 
-2. Suche die Zeile
+Du brauchst es später für die Verbindung aus VS Code (Teil C) und an Tag 5 für deine Blazor-App.
+Die Datenbank läuft nur auf deinem Laptop – deshalb darf das Passwort so einfach sein.
 
-   ```yaml
-   POSTGRES_PASSWORD: KURS_PASSWORT_HIER
-   ```
-
-3. Ersetze `KURS_PASSWORT_HIER` durch das **Kurs-Passwort**, das die Lehrperson im Kurs bekannt gibt.
-4. Speichern (**Ctrl + S**, Mac: **Cmd + S**).
-
-> **Wichtig:** Das Passwort wird nur beim **allerersten** Start der Datenbank gesetzt. Trage es also ein,
-> **bevor** du die Datenbank startest.
+> **Wichtig:** Das Passwort wird nur beim **allerersten** Start der Datenbank gesetzt. Hast du `hf26-postgres`
+> früher schon mit einem **anderen** Passwort gestartet, gilt weiterhin dein altes Passwort – verwende dann überall dieses.
 
 Die Datei legt Folgendes fest:
 
@@ -173,7 +167,7 @@ Die Datei legt Folgendes fest:
 | `image` | `postgres:17` | PostgreSQL Version 17 |
 | `container_name` | `hf26-postgres` | Name des Containers |
 | `POSTGRES_USER` | `hf26` | Benutzername |
-| `POSTGRES_PASSWORD` | Kurs-Passwort | Passwort |
+| `POSTGRES_PASSWORD` | `hf26kurs` | Kurs-Passwort |
 | `POSTGRES_DB` | `hf26` | Name der Datenbank |
 | `ports` | `5432:5432` | Die Datenbank ist auf deinem Laptop unter Port 5432 erreichbar |
 | `volumes` | `hf26-pgdata` | Hier werden die Daten gespeichert – sie bleiben erhalten, auch wenn der Container gestoppt wird |
@@ -239,7 +233,7 @@ Wähle **eine** der beiden Varianten.
    | Server name | `localhost` |
    | Authentication type | `Password` (so lassen) |
    | User name | `hf26` |
-   | Password | das Kurs-Passwort |
+   | Password | `hf26kurs` (Kurs-Passwort) |
    | Save password | ✅ (so lassen) |
    | Database name | `hf26` |
    | Connection name | `HF26` |
@@ -274,7 +268,7 @@ Wähle **eine** der beiden Varianten.
    | Port | `5432` |
    | Maintenance database | `hf26` |
    | Username | `hf26` |
-   | Password | das Kurs-Passwort |
+   | Password | `hf26kurs` (Kurs-Passwort) |
    | Save password? | ✅ |
 
 5. **Save**. Links erscheint der Server **HF26**.
