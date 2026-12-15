@@ -224,21 +224,36 @@ Wähle **eine** der beiden Varianten.
 
 1. VS Code öffnen → links **Extensions** (**Ctrl + Shift + X**, Mac: **Cmd + Shift + X**).
 2. `PostgreSQL` suchen. Wähle den Eintrag **PostgreSQL** von **Microsoft** (mit blauem Häkchen) → **Install**.
+   Achtung: Es gibt weitere Erweiterungen mit gleichem Namen (z. B. von Chris Kolkman) – nimm die von **Microsoft**.
+
+   ![Extensions: PostgreSQL von Microsoft](bilder/06_extension.png)
+
 3. Links erscheint ein neues Symbol (ein Elefant). Darauf klicken.
-4. Auf **Add Connection** (bzw. das **+**) klicken und ausfüllen:
+
+   ![Elefant-Symbol mit Add Connection](bilder/06_elefant.png)
+
+4. Auf **Add Connection** klicken und ausfüllen:
 
    | Feld | Wert |
    | --- | --- |
    | Server name | `localhost` |
-   | Port | `5432` |
-   | Authentication type | Password |
+   | Authentication type | `Password` (so lassen) |
    | User name | `hf26` |
    | Password | das Kurs-Passwort |
-   | Save password | ✅ |
+   | Save password | ✅ (so lassen) |
    | Database name | `hf26` |
    | Connection name | `HF26` |
+   | Server group | `Servers` (so lassen) |
 
-5. **Test Connection** → es sollte "Connection successful" erscheinen → **Connect**.
+   Ein Feld für den Port gibt es nicht: Der Standard-Port `5432` passt (zu finden unter **Advanced**).
+
+   ![Formular Connect to PostgreSQL Server, ausgefüllt](bilder/06_verbindung.png)
+
+5. **Test Connection** klicken → beim Knopf erscheint ein Häkchen ✓. Dann **Save & Connect**.
+6. Es öffnet sich die Seite **Connected to PostgreSQL**. Links steht jetzt unter **Servers** die Verbindung **HF26**
+   mit einem grünen Punkt.
+
+   ![Verbunden mit HF26](bilder/06_verbunden.png)
 
 ### Variante 2: pgAdmin
 
@@ -295,14 +310,29 @@ Erwartete Ausgabe (gekürzt):
 ```
 
 **3. Verbindung aus VS Code oder pgAdmin:** Öffne ein neues Abfragefenster
-(VS Code: Rechtsklick auf die Verbindung → **New Query**; pgAdmin: Rechtsklick auf `hf26` → **Query Tool**)
-und führe aus:
+(VS Code: **HF26 → Databases** aufklappen, Rechtsklick auf die Datenbank `hf26` → **New Query**;
+pgAdmin: Rechtsklick auf `hf26` → **Query Tool**)
+
+![Rechtsklick auf hf26 → New Query](bilder/06_new-query.png)
+
+Schreibe ins neue Fenster und klicke oben rechts auf **▶ (Run)**:
 
 ```sql
 SELECT version();
 ```
 
-✅ Siehst du die PostgreSQL-Version? Dann bist du fertig.
+✅ Siehst du unten im Reiter **Results** die PostgreSQL-Version? Dann bist du fertig.
+
+**4. Ab Tag 4: Tabellen ansehen (VS Code).** Hast du `Tag4/datenbank.sql` ausgeführt, findest du deine Tabellen unter
+**HF26 → Databases → hf26 → Schemas → public → Tables**. Fehlen sie, oben bei **Tables** auf ↻ (Refresh) klicken.
+
+![Tabellen autor und buch](bilder/06_tabellen.png)
+
+Rechtsklick auf eine Tabelle → **Select Top 1000** zeigt ihren Inhalt:
+
+![Rechtsklick auf autor → Select Top 1000](bilder/06_select-top.png)
+
+![Ergebnis der Abfrage auf autor](bilder/06_ergebnis.png)
 
 ## Wenn es nicht klappt
 

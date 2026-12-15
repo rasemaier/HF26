@@ -38,7 +38,7 @@ Die genaue Liste steht unten unter [Checkliste: fertig wenn …](#checkliste-fer
    machst du jetzt [Anleitung 06](../anleitungen/06_docker-postgresql.md), **Teil B** – das Kurs-Passwort steht auf dem Beamer.
 4. Verbinde VS Code mit der Datenbank (Erweiterung **PostgreSQL** von Microsoft, Elefant-Symbol links).
    Wie das geht, steht in [Anleitung 06](../anleitungen/06_docker-postgresql.md), **Teil C**. Test:
-   Rechtsklick auf die Verbindung **HF26** → **New Query** → `SELECT version();` ausführen.
+   **HF26 → Databases** aufklappen, Rechtsklick auf `hf26` → **New Query** → `SELECT version();` ausführen.
 5. Zurück in dein Kurs-Repo:
 
    ```powershell
