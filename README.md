@@ -21,7 +21,7 @@ Du brauchst **keine Vorkenntnisse**. Wir starten bei null und gehen alles gemein
 | Tag 2      | Dienstag, 01.12.2026 | vor Ort                  | [tag2_20261201](tag2_20261201/)            |
 | Tag 3      | Samstag, 12.12.2026  | **Blended / remote** (Abgabe 14.12.) | [tag3_20261212](tag3_20261212/)            |
 | Tag 4      | Dienstag, 15.12.2026 | vor Ort                  | [tag4_20261215](tag4_20261215/)            |
-| Tag 5      | Samstag, 19.12.2026  | vor Ort                  | erscheint am Kurstag                       |
+| Tag 5      | Samstag, 19.12.2026  | vor Ort                  | [tag5_20261219](tag5_20261219/)            |
 | **Prüfung**| Samstag, 09.01.2027  | vor Ort                  | siehe [Prüfungsregeln](#prüfungsregeln)    |
 
 ## Wie funktioniert dieses Repository?
