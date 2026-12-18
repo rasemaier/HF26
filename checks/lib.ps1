@@ -60,6 +60,11 @@ function Invoke-WithTimeout {
     $psi.RedirectStandardInput = $true
     $psi.UseShellExecute = $false
     $psi.CreateNoWindow = $true
+    if ($FilePath -eq 'docker') {
+        # psql liefert UTF-8; ohne das liest Windows die Ausgabe in der Codepage 850 (Duerrenmatt mit Umlaut wird nicht gefunden)
+        $psi.StandardOutputEncoding = [System.Text.Encoding]::UTF8
+        $psi.StandardErrorEncoding = [System.Text.Encoding]::UTF8
+    }
     $psi.EnvironmentVariables['DOTNET_CLI_TELEMETRY_OPTOUT'] = '1'
     $psi.EnvironmentVariables['DOTNET_NOLOGO'] = '1'
     $psi.EnvironmentVariables['DOTNET_CLI_UI_LANGUAGE'] = 'de'
