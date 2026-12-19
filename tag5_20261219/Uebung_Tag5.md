@@ -78,7 +78,8 @@ Datenbank hf26                ◄──► BibliothekContext  (Models/Bibliothek
 der Datenbank und **erzeugt** die C#-Klassen für dich (Aufgabe 3).
 
 > **KI heute: erklären lassen – nicht schreiben lassen.**
-> `Buecher.razor` tippst du **selbst**. Wenn ein Fehler kommt, frag die KI nach einer *Erklärung*
+> Die Seite in Aufgabe 4 tippst du **selbst**. Ab Aufgabe 5 steht der Code bereit: Du fügst ihn ein, ergänzt einzelne
+> Felder und Spalten und **verstehst**, was er macht. Wenn ein Fehler kommt, frag die KI nach einer *Erklärung*
 > («Was bedeutet *Unable to resolve service for type BibliothekContext*?»), nicht nach der Lösung.
 > Genau diese Schritte brauchst du an der Prüfung.
 
@@ -338,19 +339,77 @@ das SQL von dir oder von EF Core kommt. Zuerst die Bücher von Frisch löschen, 
 ## Aufgabe 5: Buch hinzufügen
 
 Unter der Tabelle soll ein kleines Formular stehen: **Titel**, **Jahr**, **Seiten**, **Autor** und ein Knopf **Hinzufügen**.
+Der Code dafür steht bereit. Du **kopierst** ihn, schreibst **keine Methode selbst** und ergänzt am Schluss das Feld **Seiten**.
 
-1. Ergänze im `@code`-Block die Variablen für das Formular und eine Liste der Autoren:
+1. **`@code`-Block ersetzen.** Lösche in `Buecher.razor` den ganzen alten Block von `@code {` bis zur letzten `}` der Datei
+   und füge dafür diesen ein. Er enthält schon alles für Aufgabe 5 **und** 6:
 
    ```csharp
-   private List<Autor> autoren = new();
-   private string neuTitel = "";
-   private int? neuJahr;
-   private int? neuSeiten;
-   private int neuAutorId;
+   @code {
+       private List<Buch>? buecher;
+       private List<Autor> autoren = new();
+
+       // Für jedes Feld im Formular eine Variable
+       private string neuTitel = "";
+       private int? neuJahr;
+       private int? neuSeiten;
+       private int neuAutorId;
+       private string? meldung;
+
+       // Beim Öffnen der Seite: Bücher und Autoren aus der Datenbank holen
+       protected override async Task OnInitializedAsync()
+       {
+           await Laden();
+       }
+
+       // SELECT: Include = JOIN, zu jedem Buch den Autor mitladen
+       private async Task Laden()
+       {
+           buecher = await Db.Buch.Include(b => b.Autor).OrderBy(b => b.Titel).ToListAsync();
+           autoren = await Db.Autor.OrderBy(a => a.Nachname).ToListAsync();
+       }
+
+       // INSERT: neues Buch speichern
+       private async Task Hinzufuegen()
+       {
+           if (neuTitel == "" || neuAutorId == 0)
+           {
+               meldung = "Bitte Titel und Autor ausfüllen.";
+               return;
+           }
+
+           // Neues Buch mit den Werten aus dem Formular
+           var buch = new Buch
+           {
+               Titel = neuTitel,
+               Jahr = neuJahr,
+               Seiten = neuSeiten,
+               AutorId = neuAutorId
+           };
+           Db.Buch.Add(buch);
+           await Db.SaveChangesAsync();
+           meldung = $"«{buch.Titel}» wurde gespeichert.";
+
+           // Formular leeren und Tabelle neu laden
+           neuTitel = "";
+           neuJahr = null;
+           neuSeiten = null;
+           neuAutorId = 0;
+           await Laden();
+       }
+
+       // DELETE: dieses Buch löschen
+       private async Task Loeschen(Buch buch)
+       {
+           Db.Buch.Remove(buch);
+           await Db.SaveChangesAsync();
+           meldung = $"«{buch.Titel}» wurde gelöscht.";
+           await Laden();
+       }
+   }
    ```
 
-   und lade in `Laden()` zusätzlich die Autoren: `autoren = await Db.Autor.OrderBy(a => a.Nachname).ToListAsync();`
-2. Das Formular (unter `}` der Tabelle, vor `@code`). `@bind` verbindet ein Eingabefeld mit einer Variablen:
+2. **Formular einfügen.** Kopiere es **zwischen** die Tabelle und `@code`, also nach der `}`, die das `else` schliesst:
 
    ```razor
    <h2>Neues Buch</h2>
@@ -358,6 +417,10 @@ Unter der Tabelle soll ein kleines Formular stehen: **Titel**, **Jahr**, **Seite
    <div class="mb-2">
        <label class="form-label">Titel</label>
        <input class="form-control" @bind="neuTitel" />
+   </div>
+   <div class="mb-2">
+       <label class="form-label">Jahr</label>
+       <input class="form-control" type="number" @bind="neuJahr" />
    </div>
    <div class="mb-2">
        <label class="form-label">Autor</label>
@@ -370,29 +433,58 @@ Unter der Tabelle soll ein kleines Formular stehen: **Titel**, **Jahr**, **Seite
        </select>
    </div>
    <button class="btn btn-primary" @onclick="Hinzufuegen">Hinzufügen</button>
+
+   @if (meldung != null)
+   {
+       <p class="mt-2">@meldung</p>
+   }
    ```
 
-   Ergänze **selbst** die Felder für **Jahr** und **Seiten** (`type="number"`).
-3. Schreibe **selbst** die Methode `Hinzufuegen()` im `@code`-Block. Sie soll:
-   1. ein neues `Buch` mit den Werten aus dem Formular erstellen (`new Buch { Titel = neuTitel, … }`),
-   2. es mit `Db.Buch.Add(...)` hinzufügen und mit `await Db.SaveChangesAsync();` **speichern** (Karte 3!),
-   3. das Formular leeren und mit `await Laden();` die Tabelle neu laden.
+3. **Das machst du:** Im Formular fehlt das Feld **Seiten**. Kopiere die vier Zeilen von **Jahr** (`<div …>` bis `</div>`),
+   füge sie direkt darunter ein und ändere zwei Stellen: die Beschriftung und die Variable bei `@bind` (`neuSeiten`).
+   Im `@code`-Block musst du nichts ändern, dort ist `neuSeiten` schon vorbereitet.
+4. Starte die App neu (**Ctrl + C**, dann `dotnet run`) und füge ein Buch mit Jahr und Seiten hinzu.
+   Kontrolliere in VS Code mit `SELECT * FROM buch;` – ist es **wirklich in der Datenbank**, auch mit den Seiten?
+5. Suche diese Zeilen im Code und lies, was sie machen:
 
-   Gerüst: `private async Task Hinzufuegen() { … }`
-4. Teste: Füge ein Buch hinzu. Kontrolliere in VS Code mit `SELECT * FROM buch;` – ist es **wirklich in der Datenbank**?
+   | Zeile | Bedeutung |
+   | --- | --- |
+   | `@bind="neuTitel"` | verbindet das Eingabefeld mit der Variablen `neuTitel` |
+   | `@onclick="Hinzufuegen"` | ein Klick auf den Knopf startet die Methode `Hinzufuegen()` |
+   | `new Buch { Titel = neuTitel, … }` | neues Buch mit den Werten aus dem Formular |
+   | `Db.Buch.Add(buch);` | merkt das Buch zum Speichern vor |
+   | `await Db.SaveChangesAsync();` | schickt das `INSERT` an die Datenbank (Karte 3!) |
+   | `await Laden();` | holt die Bücher neu, damit die Tabelle stimmt |
 
-## Aufgabe 6: Buch löschen
+## Aufgabe 6: Spalten ergänzen und Buch löschen
 
-1. Ergänze in der Tabelle eine letzte Spalte mit einem Knopf pro Buch:
+Die Methode `Loeschen` ist seit Aufgabe 5 schon da. Es fehlen nur noch Spalten in der Tabelle.
+
+1. **Knopf einfügen:** Ergänze in der Tabelle eine letzte Spalte. Im `<thead>` nach `<th>Autor</th>`:
+
+   ```razor
+   <th></th>
+   ```
+
+   und im `@foreach` nach der Zeile mit dem Autor:
 
    ```razor
    <td><button class="btn btn-danger btn-sm" @onclick="() => Loeschen(buch)">Löschen</button></td>
    ```
 
-   (Im `<thead>` dazu ein leeres `<th></th>`.) `() => Loeschen(buch)` heisst: «beim Klick `Loeschen` mit **diesem** Buch aufrufen».
-2. Schreibe **selbst** die Methode `private async Task Loeschen(Buch buch)`: `Remove`, `SaveChangesAsync`, `Laden`.
-3. Teste: Lösche dein neues Buch. Kontrolliere mit `SELECT * FROM buch;` in VS Code.
-4. Committen und pushen:
+   `() => Loeschen(buch)` heisst: «beim Klick `Loeschen` mit **diesem** Buch aufrufen».
+2. **Das machst du:** Ergänze zwischen **Autor** und dem Knopf eine Spalte **Land** mit dem Land des Autors.
+   Es braucht wie bei **Seiten** (Aufgabe 4) zwei Zeilen: ein `<th>` und ein `<td>`.
+
+   <details><summary>Tipp</summary>
+
+   Das Land steht nicht beim Buch, sondern beim Autor: `@buch.Autor.Land`. Der Autor ist dank `Include` schon geladen.
+
+   </details>
+
+3. Schau dir im `@code`-Block die Methode `Loeschen` an. Was ist gleich wie bei `Hinzufuegen`, was ist anders?
+4. Teste: Lösche dein neues Buch. Kontrolliere mit `SELECT * FROM buch;` in VS Code.
+5. Committen und pushen (im Hauptordner):
 
    ```powershell
    git add Tag5
